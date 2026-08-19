@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_varnames_macro",
+  "source_file": "MultiStrat.sas",
+  "source_blob_sha": "eb51832c6d4913802963d29a87c0ee80cb0cd8ed",
+  "source_commit": "a473e4345f884ad0fb6946cf8a480692762cae48",
+  "notes": "Caller for %VarNames, the column-name-introspection utility macro the library's partitioning macros (BuildPart etc.) build on. Exercised against a small mock 5-row survey-style population (unit_id/region/income) in place of any real respondent data."
+}

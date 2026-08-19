@@ -1,0 +1,9 @@
+
+unit_id  region  income
+-------  ------  ------
+      1  north    42000
+      2  south    38500
+      3  east     51200
+      4  west     29900
+      5  north    46700
+

@@ -1,0 +1,119 @@
+NOTE: Option OBS changed to 100.
+NOTE: DATA population
+
+NOTE: Processing inline DATALINES (30 lines)
+
+NOTE: Read 30 rows from DATALINES.
+NOTE: Wrote population (30 rows, 2 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC MEANS
+NOTE: Output dataset _outmean has 1 observations and 6 variables.
+NOTE: PROC MEANS statement used.
+NOTE: DATA _null_
+
+
+NOTE: Read 1 rows from _outmean.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC DELETE datasets=_outmean
+
+NOTE: Deleting _OUTMEAN (memtype=DATA).
+NOTE: 1 dataset(s) deleted.
+NOTE: DATA _diag
+
+
+NOTE: Wrote _diag (2 rows, 3 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SQL 
+
+NOTE: Table _Partition1 created.
+NOTE: PROC SQL statement used.
+NOTE: DATA _Partition1
+
+
+NOTE: Read 4 rows from _Partition1.
+NOTE: Wrote _Partition1 (4 rows, 5 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC DELETE datasets=_diag
+
+NOTE: Deleting _DIAG (memtype=DATA).
+NOTE: 1 dataset(s) deleted.
+NOTE: PROC SQL 
+
+NOTE: Table _PopZone created.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table _zones created.
+NOTE: PROC SQL statement used.
+NOTE: DATA _PopZoneStrat1
+
+
+NOTE: Read 2 rows from _zones.
+NOTE: Wrote _PopZoneStrat1 (2 rows, 2 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=_PopZoneStrat1
+
+NOTE: Read 2 rows from _PopZoneStrat1.
+NOTE: Wrote _PopZoneStrat1 (2 rows, 2 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC SORT data=_popZone
+
+NOTE: Read 30 rows from _popZone.
+NOTE: Wrote _popZone (30 rows, 7 columns).
+NOTE: PROC SORT statement used.
+NOTE: DATA _PopZoneStrat1
+
+NOTE: Stream 1 processed 2 rows, max BY-group size: 1 (O(1) memory verified)
+NOTE: Stream 2 processed 30 rows, max BY-group size: 16 (O(1) memory verified)
+
+NOTE: Wrote _PopZoneStrat1 (30 rows, 8 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC DELETE datasets=_zones
+
+NOTE: Deleting _ZONES (memtype=DATA).
+NOTE: 1 dataset(s) deleted.
+NOTE: PROC SORT data=_PopZoneStrat1
+
+NOTE: Read 30 rows from _PopZoneStrat1.
+NOTE: Wrote _PopZoneStrat1 (30 rows, 8 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC MEANS
+NOTE: Output dataset _PopZoneSize has 2 observations and 2 variables.
+NOTE: PROC MEANS statement used.
+NOTE: PROC MEANS
+NOTE: Output dataset _StratStatM has 2 observations and 5 variables.
+NOTE: PROC MEANS statement used.
+NOTE: DATA _StratStat
+
+NOTE: Stream 1 processed 2 rows, max BY-group size: 1 (O(1) memory verified)
+NOTE: Stream 2 processed 2 rows, max BY-group size: 1 (O(1) memory verified)
+
+NOTE: Wrote _StratStat (2 rows, 8 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC DELETE datasets=_PopZoneSize _StratStatM
+
+NOTE: Deleting _POPZONESIZE (memtype=DATA).
+NOTE: Deleting _STRATSTATM (memtype=DATA).
+NOTE: 2 dataset(s) deleted.
+NOTE: PROC SORT data=_StratStat
+
+NOTE: Read 2 rows from _StratStat.
+NOTE: Wrote _StratStat (2 rows, 8 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC PRINT data=_StratStat
+
+NOTE: PROC PRINT completed: 2 observations printed, 8 variables
