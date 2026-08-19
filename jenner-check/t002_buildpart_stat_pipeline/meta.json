@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_buildpart_stat_pipeline",
+  "source_file": "MultiStrat.sas",
+  "source_blob_sha": "eb51832c6d4913802963d29a87c0ee80cb0cd8ed",
+  "source_commit": "a473e4345f884ad0fb6946cf8a480692762cae48",
+  "notes": "Chains %BuildPart, %PopPart, %InitStrat and %Stat -- the domain-partitioning stage MultiVarStrat itself runs before its iterative local search -- against a fixed 30-row 2-variable mock population (replacing the upstream example's unseeded RAND('lognormal') generator, which is not reproducible). Prints the per-stratum summary dataset _StratStat."
+}
